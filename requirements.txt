@@ -52,7 +52,7 @@ sqlparse==0.6.0
 tenacity==9.1.4
 threadpoolctl==3.6.0
 tqdm==4.67.3
-typing-inspection==0.4.2
+typing-inspection==0.4.5
 typing_extensions==4.15.0
 tzdata==2025.3
 uritemplate==4.2.0
