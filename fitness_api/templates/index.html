@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% trans 'Gym AI - Smart Fitness Analysis' %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
@@ -30,6 +29,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         body {
@@ -320,6 +320,69 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* Tablet and mobile layout fixes */
+        @media (max-width: 1023px) {
+            #analysis .grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            #analysis .grid > * {
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav .max-w-7xl {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .glass-card,
+            .glass-card.p-8 {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+            .chat-card {
+                height: auto !important;
+                min-height: 420px;
+            }
+            #chatWindow {
+                min-height: 200px;
+            }
+            .chat-input-row {
+                display: flex;
+                gap: 0.75rem;
+                width: 100%;
+                max-width: 100%;
+            }
+            .chat-input-row input {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: 0;
+            }
+            .chat-input-row button {
+                flex: 0 0 auto;
+                padding-left: 0.9rem;
+                padding-right: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .max-w-7xl {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            .glass-card,
+            .glass-card.p-8 {
+                padding: 1.25rem;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
     </style>
 </head>
 <body data-predict-url="{% url 'fitness_predict' %}"
@@ -546,7 +609,7 @@
 
                 <!-- Right Panel: AI Chat -->
                 <div class="lg:col-span-3">
-                    <div class="glass-card h-[600px] p-8 flex flex-col animate__animated animate__fadeInRight">
+                    <div class="glass-card chat-card h-[600px] p-8 flex flex-col animate__animated animate__fadeInRight">
                         <!-- Chat Header -->
                         <div class="flex items-center gap-4 mb-6 pb-6 border-b border-white/10">
                             <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
@@ -578,7 +641,7 @@
                         </div>
 
                         <!-- Chat Input -->
-                        <div class="flex gap-3 pt-6 border-t border-white/10">
+                        <div class="chat-input-row flex gap-3 pt-6 border-t border-white/10">
                             <input type="text" id="chatInput" placeholder="{% trans 'Ask your coach...' %}" class="flex-1" />
                             <button id="sendChatBtn" class="btn-primary px-6 py-2 flex items-center justify-center" title="{% trans 'Send message' %}" aria-label="{% trans 'Send message' %}">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
